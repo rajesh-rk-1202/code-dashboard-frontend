@@ -1,27 +1,22 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useState } from "react";
-import {
-  CalendarDays,
-  Flame,
-  RefreshCw,
-  Target,
-  Trophy,
-} from "lucide-react";
-import { clsx } from "clsx";
-import { api } from "@/lib/api";
+import { useCallback, useEffect, useState } from 'react';
+import { CalendarDays, Flame, RefreshCw, Target, Trophy } from 'lucide-react';
+import { clsx } from 'clsx';
+import { api } from '@/lib/api';
 import type {
   HeatmapPoint,
   LanguageCount,
   Problem,
   Summary,
   TimelinePoint,
-} from "@/lib/types";
-import { StatCard } from "@/components/StatCard";
-import { Heatmap } from "@/components/Heatmap";
-import { LanguagePie } from "@/components/LanguagePie";
-import { TimelineChart } from "@/components/TimelineChart";
-import { RecentProblems } from "@/components/RecentProblems";
+} from '@/lib/types';
+import { StatCard } from '@/components/StatCard';
+import { Heatmap } from '@/components/Heatmap';
+import { LanguagePie } from '@/components/LanguagePie';
+import { TimelineChart } from '@/components/TimelineChart';
+import { RecentProblems } from '@/components/RecentProblems';
+import { Nav } from '@/components/Nav';
 
 export default function DashboardPage() {
   const year = new Date().getFullYear();
@@ -51,7 +46,7 @@ export default function DashboardPage() {
       setTimeline(t);
       setProblems(p);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load data");
+      setError(e instanceof Error ? e.message : 'Failed to load data');
     } finally {
       setLoading(false);
     }
@@ -68,7 +63,7 @@ export default function DashboardPage() {
       await api.triggerSync();
       await loadAll();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Sync failed");
+      setError(e instanceof Error ? e.message : 'Sync failed');
     } finally {
       setSyncing(false);
     }
@@ -78,19 +73,24 @@ export default function DashboardPage() {
     <main className="mx-auto max-w-6xl px-6 py-10">
       <header className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Code Dashboard</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Code Dashboard
+          </h1>
           <p className="mt-1 text-sm text-neutral-400">
             Your daily problem-solving activity.
           </p>
         </div>
-        <button
-          onClick={handleSync}
-          disabled={syncing}
-          className="inline-flex items-center gap-2 rounded-lg bg-heat-2 px-4 py-2 text-sm font-medium text-white transition hover:bg-heat-3 disabled:opacity-50"
-        >
-          <RefreshCw className={clsx("h-4 w-4", syncing && "animate-spin")} />
-          {syncing ? "Syncing..." : "Sync now"}
-        </button>
+        <div className="flex items-center gap-3">
+          <Nav />
+          <button
+            onClick={handleSync}
+            disabled={syncing}
+            className="inline-flex items-center gap-2 rounded-lg bg-heat-2 px-4 py-2 text-sm font-medium text-white transition hover:bg-heat-3 disabled:opacity-50"
+          >
+            <RefreshCw className={clsx('h-4 w-4', syncing && 'animate-spin')} />
+            {syncing ? 'Syncing...' : 'Sync now'}
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -105,11 +105,34 @@ export default function DashboardPage() {
         <div className="space-y-6">
           {/* Summary cards */}
           <section className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            <StatCard label="Today" value={summary?.today ?? 0} icon={Target} accent="text-heat-4" />
-            <StatCard label="This Week" value={summary?.this_week ?? 0} icon={CalendarDays} />
-            <StatCard label="This Month" value={summary?.this_month ?? 0} icon={CalendarDays} />
-            <StatCard label="Current Streak" value={`${summary?.current_streak ?? 0}d`} icon={Flame} accent="text-orange-400" />
-            <StatCard label="Longest Streak" value={`${summary?.longest_streak ?? 0}d`} icon={Trophy} accent="text-yellow-400" />
+            <StatCard
+              label="Today"
+              value={summary?.today ?? 0}
+              icon={Target}
+              accent="text-heat-4"
+            />
+            <StatCard
+              label="This Week"
+              value={summary?.this_week ?? 0}
+              icon={CalendarDays}
+            />
+            <StatCard
+              label="This Month"
+              value={summary?.this_month ?? 0}
+              icon={CalendarDays}
+            />
+            <StatCard
+              label="Current Streak"
+              value={`${summary?.current_streak ?? 0}d`}
+              icon={Flame}
+              accent="text-orange-400"
+            />
+            <StatCard
+              label="Longest Streak"
+              value={`${summary?.longest_streak ?? 0}d`}
+              icon={Trophy}
+              accent="text-yellow-400"
+            />
           </section>
 
           {/* Heatmap */}
@@ -125,18 +148,24 @@ export default function DashboardPage() {
           {/* Charts */}
           <section className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-5">
-              <h2 className="mb-4 text-sm font-medium text-neutral-300">Last 30 days</h2>
+              <h2 className="mb-4 text-sm font-medium text-neutral-300">
+                Last 30 days
+              </h2>
               <TimelineChart data={timeline} />
             </div>
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-5">
-              <h2 className="mb-4 text-sm font-medium text-neutral-300">Languages</h2>
+              <h2 className="mb-4 text-sm font-medium text-neutral-300">
+                Languages
+              </h2>
               <LanguagePie data={languages} />
             </div>
           </section>
 
           {/* Recent problems */}
           <section className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-5">
-            <h2 className="mb-2 text-sm font-medium text-neutral-300">Recent problems</h2>
+            <h2 className="mb-2 text-sm font-medium text-neutral-300">
+              Recent problems
+            </h2>
             <RecentProblems problems={problems} />
           </section>
         </div>

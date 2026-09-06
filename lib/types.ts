@@ -46,6 +46,13 @@ export interface Source {
   created_at: string;
 }
 
+export interface SourceInput {
+  name: string;
+  type: string;
+  config: Record<string, unknown>;
+  enabled: boolean;
+}
+
 export interface SyncRun {
   id: number;
   source_id: number;
